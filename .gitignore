@@ -1,0 +1,16 @@
+/target/
+**/target/
+.DS_Store
+.idea/
+.vscode/
+.lab/
+*.sqlite*
+*.db
+*.db-wal
+*.db-shm
+/exercises/*/
+/chapter1/hello_rust/
+*.local.json
+/notes/private/
+/research/private/
+/projects/private/

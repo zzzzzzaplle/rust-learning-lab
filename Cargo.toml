@@ -1,0 +1,25 @@
+[workspace]
+resolver = "2"
+members = [
+    "chapter1/reading",
+    "chapter2/guess",
+    "chapter2/search",
+    "chapter2/todo",
+    "chapter3/indexer",
+    "chapter4/paperdesk",
+]
+# cargo new checks the exact package path when choosing workspace membership.
+exclude = [
+    "chapter1/hello_rust",
+    "exercises/hello_rust",
+    "exercises/my_guess",
+    "exercises/my_search",
+    "exercises/my_todo",
+    "exercises/my_index",
+    "exercises/my_desk",
+]
+
+[workspace.dependencies]
+tempfile = "3.17"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
