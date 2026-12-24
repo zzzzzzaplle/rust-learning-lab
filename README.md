@@ -19,6 +19,10 @@
 
 每次先从自己的空工程写起。下面的 GitHub 链接都是课后对照材料，每次只找一个函数或一段循环。大型仓库只看指定功能，无需从头读源码或跑通整个项目。
 
+## 独立实战项目
+
+[PhotoVault · 苹果相册批量整理](projects/photovault/README.md) 从视频备份计划开始练习 Rust。当前提供[需求](projects/photovault/docs/requirements.md)和[架构设计](projects/photovault/docs/architecture.md)，尚无可运行程序。其他课程示例见[项目索引](projects/README.md)。
+
 ## 如何使用这个仓库
 
 已有本地副本时，直接用 VS Code 打开包含本文件和 `Cargo.toml` 的目录。换电脑时再克隆。
