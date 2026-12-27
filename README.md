@@ -21,7 +21,7 @@
 
 ## 独立实战项目
 
-[PhotoVault · 苹果相册批量整理](projects/photovault/README.md) 从视频备份计划开始练习 Rust。当前提供[需求](projects/photovault/docs/requirements.md)和[架构设计](projects/photovault/docs/architecture.md)，尚无可运行程序。其他课程示例见[项目索引](projects/README.md)。
+[PhotoVault · 苹果相册批量整理](projects/photovault/README.md) 先用现成工具验证跨设备备份，Rust 练习已暂停。参阅[需求](projects/photovault/docs/requirements.md)和[备份方案](projects/photovault/docs/architecture.md)。其他课程示例见[项目索引](projects/README.md)。
 
 ## 如何使用这个仓库
 

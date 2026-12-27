@@ -4,7 +4,7 @@
 
 每个项目使用独立目录，入口和开发约定放在项目根目录，需求和架构放在项目自己的 `docs/` 下。
 
-- [PhotoVault](photovault/README.md) · 苹果相册批量整理，设计阶段。先看[需求](photovault/docs/requirements.md)，再看[架构](photovault/docs/architecture.md)。
+- [PhotoVault](photovault/README.md) · 苹果相册批量整理。先看[需求](photovault/docs/requirements.md)和[跨设备备份方案](photovault/docs/architecture.md)，Rust 开发已暂停。
 
 ## 课程参考实现
 
