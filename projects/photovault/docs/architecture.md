@@ -2,6 +2,17 @@
 
 **评审结论**　建议先通过只读预览验证规则，再用独立测试图库验证导出。设计评审已完成，等待用户确认。未做端到端测试，不开放个人图库写入。产品行为以[需求记录](requirements.md)为准。
 
+## 跨设备备份提议
+
+仍在讨论，未部署。Mac 负责苹果分类和分批导出。Windows 在 Git 仓库及所有同步目录之外保留独立副本，再考虑用 [rclone copy](https://rclone.org/commands/rclone_copy/) 将已核对的批次复制至 [OneDrive](https://rclone.org/onedrive/)，以直连测试通过为前提。个人 Google Drive 暂作备选。每批使用独立目录，避免覆盖旧版本。两份在线副本仍有风险，不能视为离线冷备份。
+
+1. 先测 OneDrive。获得测试授权后，暂停其他传输，在确认没有其他代理的情况下完全退出 Clash，用约 100 MB 的虚构文件测试上传和下载至新目录，比对文件内容。再恢复日常 Clash 设置，用新文件复测，查看连接记录、速度和服务商计费变化。网页或客户端测试只作初筛，实际备份程序需单独测试。记录不明确时暂停批量上传。
+2. 根据 [Windows 路由](https://learn.microsoft.com/windows/security/operating-system-security/network-security/vpn/vpn-routing) 和应用代理判断路径。[Drive 桌面版](https://support.google.com/drive/answer/13470231) 和 [rclone](https://rclone.org/faq/) 的代理设置独立。VPN 用量按实际经过节点的上下行和服务商倍率估算。iCloud 下载和局域网传输也要分别核对路由。若 OneDrive 直连失败或不稳定，先保留 Windows 副本和 iCloud 原件，不自动切换到付费代理上传。
+3. 获得媒体试备份授权后，分别核对普通视频原片、剪辑视频的原片和成片、实况照片的静态和动态资源。缺少版本的项目保留在图库。验证文件内容与确认版本齐全是两项独立检查。
+4. 日常用 [rclone check](https://rclone.org/commands/rclone_check/) 核对大小和可用的共同校验值，另抽样恢复。无共同校验值时标记待核验。加 `--download` 会读回云端内容，需预留下载流量。任何检查都不触发删除。
+
+以下章节保留为未来 Rust 应用设计。
+
 ## 1. 第一个练习：一段视频需要几个文件？
 
 一段独立视频是一项图库记录。未剪辑时计划导出原片，已剪辑时还要导出一份当前成片。状态不明时列入待核对，不能默认为未剪辑。实况照片附带的动态片段不参与这个流程。
@@ -147,7 +158,7 @@ Rust 后端调用兼容 OpenAI 格式的接口。任务专用模型未设置时�
 | --- | --- | --- |
 | [PhotoKit](https://developer.apple.com/documentation/photokit) | Swift 调用系统框架，再输出 JSON | 首次读取真实图库。未来写操作只走这个入口 |
 | [osxphotos](https://rhettbull.github.io/osxphotos/cli.html) | 独立执行查询命令，解析 JSON | 可选，用于核对同一图库的分类统计。分歧先核对隐藏项目、共享范围及同步状态 |
-| [rclone](https://rclone.org/commands/rclone_check/) | 读取已导出的本地文件，向 Rust 返回传输和校验结果 | 仅在以后接入 OneDrive 时评估。不能直接管理苹果图库 |
+| [rclone](https://rclone.org/commands/rclone_check/) | 读取已导出的本地文件，向 Rust 返回传输和校验结果 | 可单独用于 Windows 云端备份试验，接入 Rust 的时间待定。不能直接管理苹果图库 |
 
 三者可经程序协调，不要求相互调用。尚未在本机联调。不同工具返回的标识不假定相等，不以文件名或 osxphotos 查询结果直接驱动删除。若 PhotoKit 已满足需求，发布版不依赖 Python。增量分析需要持久保存处理记录，计划使用 SQLite，首个练习无需引入。
 
